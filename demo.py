@@ -3,10 +3,10 @@ import json, sys, pathlib
 sys.path.insert(0,str(pathlib.Path(__file__).parent/"src"))
 import numpy as np
 from ae.data import make_patterns, add_noise, make_anomalies
-from ae.model import DenoisingAutoencoder, auroc
+from ae.model import DenoisingAutoencoder, auroc, interpolate_latent, per_group_mse
 
 def main():
-    X,_=make_patterns(1400,seed=1); Xtr,Xte=X[:1100],X[1100:]
+    X,kinds=make_patterns(1400,seed=1); Xtr,Xte=X[:1100],X[1100:]; kinds_te=kinds[1100:]
     rng=np.random.default_rng(2)
     Xtr_noisy=add_noise(Xtr,rng); Xte_noisy=add_noise(Xte,rng)
     ae=DenoisingAutoencoder(latent=12).fit(Xtr_noisy,Xtr,epochs=120)
@@ -23,7 +23,11 @@ def main():
       "mse_reduction_pct":round(100*(1-mse_denoised/mse_noisy),2),
       "anomaly_auroc_recon_error":round(auroc(err_anom,err_normal),4),
       "mean_recon_error_normal":round(float(err_normal.mean()),5),
-      "mean_recon_error_anomaly":round(float(err_anom.mean()),5)}
+      "mean_recon_error_anomaly":round(float(err_anom.mean()),5),
+      "denoised_mse_by_pattern_kind":per_group_mse(recon,Xte,kinds_te,
+          ["vertical_bar","horizontal_bar","cross","ring","blobs"]),
+      "latent_interpolation_mean_pixel":[round(float(v),4) for v in
+          interpolate_latent(ae,Xte[0],Xte[1])[1].mean(axis=1)]}
     pathlib.Path("results.json").write_text(json.dumps(results,indent=2))
     print(json.dumps(results,indent=2)); return results
 if __name__=="__main__": main()

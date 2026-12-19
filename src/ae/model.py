@@ -67,3 +67,19 @@ def auroc(scores_pos, scores_neg):
         if j>i: ranks[order[i:j+1]]=ranks[order[i:j+1]].mean()
         i=j+1
     return float((ranks[:len(pos)].sum()-len(pos)*(len(pos)+1)/2)/(len(pos)*len(neg)))
+
+def interpolate_latent(ae, x_a, x_b, steps=5):
+    """Decode points along the latent line between two inputs.
+    Smooth transitions suggest a structured latent space; abrupt
+    switches suggest memorised templates."""
+    za,zb=ae.encode(x_a[None])[0],ae.encode(x_b[None])[0]
+    alphas=np.linspace(0,1,steps)
+    Z=np.stack([(1-a)*za+a*zb for a in alphas])
+    return alphas, ae.decode(Z)
+
+def per_group_mse(recon, clean, groups, group_names):
+    out={}
+    for g,name in enumerate(group_names):
+        rows=groups==g
+        if rows.sum(): out[name]=round(float(np.mean((recon[rows]-clean[rows])**2)),5)
+    return out

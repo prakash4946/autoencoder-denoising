@@ -41,7 +41,21 @@ python -m unittest discover -s tests -v
   "mse_reduction_pct": 86.74,
   "anomaly_auroc_recon_error": 1.0,
   "mean_recon_error_normal": 0.00389,
-  "mean_recon_error_anomaly": 0.33744
+  "mean_recon_error_anomaly": 0.33744,
+  "denoised_mse_by_pattern_kind": {
+    "vertical_bar": 0.0088,
+    "horizontal_bar": 0.00949,
+    "cross": 0.01085,
+    "ring": 0.01302,
+    "blobs": 0.00773
+  },
+  "latent_interpolation_mean_pixel": [
+    0.2377,
+    0.2034,
+    0.1891,
+    0.2313,
+    0.2459
+  ]
 }
 ```
 
