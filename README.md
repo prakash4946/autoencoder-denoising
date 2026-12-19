@@ -1,3 +1,56 @@
-# Denoising Autoencoder in NumPy
+# Denoising Autoencoder — manual backprop in NumPy
 
-Work in progress — see final README after demo run.
+## Problem
+Learn a compressed representation that reconstructs clean patterns
+from noisy inputs, and check whether reconstruction error separates
+normal patterns from anomalies.
+
+## Approach
+- `src/ae/data.py`: **synthetic** 8×8 patterns (bars, cross, ring,
+  blobs) with shifts; Gaussian (σ=0.35) + salt noise.
+- `src/ae/model.py`: MLP autoencoder 64→64→12 (latent)→64→64,
+  ReLU/sigmoid, **hand-derived backprop** and Adam, trained to map
+  noisy → clean. Anomaly score = reconstruction error; AUROC computed
+  by the rank statistic.
+
+## How to run
+```bash
+pip install -r requirements.txt
+python demo.py
+python -m unittest discover -s tests -v
+```
+
+## Actual results (from `python demo.py`, synthetic data)
+```json
+{
+  "dataset": "SYNTHETIC 8x8 patterns (bars/cross/ring/blobs), Gaussian+salt noise",
+  "n_train": 1100,
+  "n_test": 300,
+  "latent_dim": 12,
+  "train_mse_history": [
+    0.19463,
+    0.0096,
+    0.00552,
+    0.00457,
+    0.00399,
+    0.00341,
+    0.00288
+  ],
+  "test_mse_noisy_input": 0.07439,
+  "test_mse_denoised": 0.00987,
+  "mse_reduction_pct": 86.74,
+  "anomaly_auroc_recon_error": 1.0,
+  "mean_recon_error_normal": 0.00389,
+  "mean_recon_error_anomaly": 0.33744
+}
+```
+
+## Limitations
+- Tiny synthetic patterns; an MLP ignores spatial structure (a CNN
+  autoencoder / U-Net would be the real architecture).
+- Anomaly AUROC here reflects how different the synthetic anomalies
+  are, not real-world detection performance.
+
+## Scale-up requirements
+Real image data, convolutional encoder/decoder in PyTorch, perceptual
+or SSIM losses, and calibration of anomaly thresholds on validation data.

@@ -1,0 +1,21 @@
+{
+  "dataset": "SYNTHETIC 8x8 patterns (bars/cross/ring/blobs), Gaussian+salt noise",
+  "n_train": 1100,
+  "n_test": 300,
+  "latent_dim": 12,
+  "train_mse_history": [
+    0.19463,
+    0.0096,
+    0.00552,
+    0.00457,
+    0.00399,
+    0.00341,
+    0.00288
+  ],
+  "test_mse_noisy_input": 0.07439,
+  "test_mse_denoised": 0.00987,
+  "mse_reduction_pct": 86.74,
+  "anomaly_auroc_recon_error": 1.0,
+  "mean_recon_error_normal": 0.00389,
+  "mean_recon_error_anomaly": 0.33744
+}
