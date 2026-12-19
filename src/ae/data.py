@@ -44,3 +44,7 @@ def make_anomalies(n=200, seed=5):
             img=np.indices((8,8)).sum(axis=0)%2
         X.append(np.asarray(img,float).ravel())
     return np.array(X)
+
+def noise_sweep_levels():
+    """(sigma, salt) pairs for robustness evaluation."""
+    return [(0.15,0.02),(0.35,0.05),(0.55,0.10)]

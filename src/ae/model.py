@@ -83,3 +83,14 @@ def per_group_mse(recon, clean, groups, group_names):
         rows=groups==g
         if rows.sum(): out[name]=round(float(np.mean((recon[rows]-clean[rows])**2)),5)
     return out
+
+def denoising_by_noise_level(ae, clean, add_noise_fn, levels, seed=3):
+    """MSE of noisy input vs denoised output across noise levels —
+    shows where the autoencoder stops helping."""
+    rng=np.random.default_rng(seed); rows=[]
+    for sigma,salt in levels:
+        noisy=add_noise_fn(clean,rng,sigma=sigma,salt=salt)
+        rows.append({"sigma":sigma,"salt":salt,
+                     "mse_noisy":round(float(np.mean((noisy-clean)**2)),5),
+                     "mse_denoised":round(float(np.mean((ae.forward(noisy)-clean)**2)),5)})
+    return rows

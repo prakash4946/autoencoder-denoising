@@ -25,6 +25,26 @@
     "ring": 0.01302,
     "blobs": 0.00773
   },
+  "denoising_by_noise_level": [
+    {
+      "sigma": 0.15,
+      "salt": 0.02,
+      "mse_noisy": 0.01881,
+      "mse_denoised": 0.00426
+    },
+    {
+      "sigma": 0.35,
+      "salt": 0.05,
+      "mse_noisy": 0.07339,
+      "mse_denoised": 0.01123
+    },
+    {
+      "sigma": 0.55,
+      "salt": 0.1,
+      "mse_noisy": 0.14835,
+      "mse_denoised": 0.04378
+    }
+  ],
   "latent_interpolation_mean_pixel": [
     0.2377,
     0.2034,
