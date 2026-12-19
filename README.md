@@ -49,6 +49,26 @@ python -m unittest discover -s tests -v
     "ring": 0.01302,
     "blobs": 0.00773
   },
+  "compression_ratio": 5.33,
+  "latent_statistics_test": {
+    "latent_dim": 12,
+    "mean_abs_activation": 2.2378,
+    "per_dim_std": [
+      2.3349,
+      2.2181,
+      2.2269,
+      1.9869,
+      3.2319,
+      2.6613,
+      2.8308,
+      2.6095,
+      2.0961,
+      2.1332,
+      2.8165,
+      2.9818
+    ],
+    "dead_dimensions_std_below_0.01": 0
+  },
   "denoising_by_noise_level": [
     {
       "sigma": 0.15,

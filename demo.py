@@ -4,7 +4,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).parent/"src"))
 import numpy as np
 from ae.data import make_patterns, add_noise, make_anomalies, noise_sweep_levels
 from ae.model import (DenoisingAutoencoder, auroc, interpolate_latent,
-                      per_group_mse, denoising_by_noise_level)
+                      per_group_mse, denoising_by_noise_level, latent_statistics, compression_ratio)
 
 def main():
     X,kinds=make_patterns(1400,seed=1); Xtr,Xte=X[:1100],X[1100:]; kinds_te=kinds[1100:]
@@ -27,6 +27,8 @@ def main():
       "mean_recon_error_anomaly":round(float(err_anom.mean()),5),
       "denoised_mse_by_pattern_kind":per_group_mse(recon,Xte,kinds_te,
           ["vertical_bar","horizontal_bar","cross","ring","blobs"]),
+      "compression_ratio":compression_ratio(64,12),
+      "latent_statistics_test":latent_statistics(ae,Xte),
       "denoising_by_noise_level":denoising_by_noise_level(ae,Xte,add_noise,noise_sweep_levels()),
       "latent_interpolation_mean_pixel":[round(float(v),4) for v in
           interpolate_latent(ae,Xte[0],Xte[1])[1].mean(axis=1)]}

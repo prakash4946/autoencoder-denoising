@@ -94,3 +94,15 @@ def denoising_by_noise_level(ae, clean, add_noise_fn, levels, seed=3):
                      "mse_noisy":round(float(np.mean((noisy-clean)**2)),5),
                      "mse_denoised":round(float(np.mean((ae.forward(noisy)-clean)**2)),5)})
     return rows
+
+def latent_statistics(ae, X):
+    """Per-dimension latent mean/std — dead dimensions (std~0) mean
+    the bottleneck is not using its full capacity."""
+    Z=ae.encode(X)
+    return {"latent_dim":int(Z.shape[1]),
+            "mean_abs_activation":round(float(np.mean(np.abs(Z))),4),
+            "per_dim_std":[round(float(v),4) for v in Z.std(axis=0)],
+            "dead_dimensions_std_below_0.01":int(np.sum(Z.std(axis=0)<0.01))}
+
+def compression_ratio(input_dim=64, latent=12):
+    return round(input_dim/latent,2)
